@@ -1,0 +1,18 @@
+nomad_trajectory_collector:
+  ros__parameters:
+    image_topic: /camera/color/image_raw
+    odom_topic: /odom_combined
+    output_root: /home/wheeltec/robot_data/datasets
+    trajectory_name: ''
+    sample_rate: 4.0
+    sync_tolerance: 0.05
+    jpeg_quality: 85
+    odom_history_size: 200
+    record_map_pose: false
+    map_frame: map
+    base_frame: base_footprint
+    tf_timeout: 0.03
+    max_translation_per_sample: 0.75
+    max_rotation_per_sample: 1.5
+    min_free_disk_gb: 5.0
+    fsync_interval_frames: 20
