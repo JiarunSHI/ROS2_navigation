@@ -2,8 +2,6 @@
 
 这是一个独立的 ROS 2 Humble / Gazebo Classic 导航学习与实验工程。机器人在已知二维地图中通过 AMCL 定位，由自定义全局规划器生成路径，再由自定义路径跟踪控制器输出差速运动指令。
 
-本目录用于加入 [JiarunSHI/ROS2_navigation](https://github.com/JiarunSHI/ROS2_navigation)，作为与该仓库真实小车工程分开的仿真实验。它拥有自己的 `src/`、编译目录和启动步骤，使用 RViz 手动设置初始位姿与目标，无需巡检、语音或拍照服务。
-
 ## 参考来源与项目定制
 
 基础工程和学习参考来自鱼香 ROS（FishROS / 小鱼）的公开示例：
@@ -13,11 +11,9 @@
 - [Navigation2](https://github.com/ros-navigation/navigation2) 与 [Nav2 文档](https://docs.nav2.org/)：AMCL、代价地图、行为树、规划/控制服务器等导航框架。
 - [ros2_control](https://github.com/ros-controls/ros2_control) 与 [ros2_controllers](https://github.com/ros-controls/ros2_controllers)：底盘关节控制和差速驱动接口。
 
-本项目定制的重点是 `nav2_custom_planner` 与 `nav2_custom_controller` 的算法实现和 Nav2 集成：在标准插件接口上探索 RRT* 式采样规划，以及距离比例控制与角度 PID 相结合的路径跟踪，并通过速度限幅与大转角降速约束运动指令。RRT*、PID 和 Nav2 框架均为已有方法；这里的“自定义”指具体实现、参数和集成方式。
+本项目定制的重点是 `nav2_custom_planner` 与 `nav2_custom_controller` 的算法实现和 Nav2 集成：在标准插件接口上探索 RRT* 式采样规划，以及距离比例控制与角度 PID 相结合的路径跟踪，并通过速度限幅与大转角降速约束运动指令。
 
 原文件中的维护者、许可证和版权信息予以保留。来源范围、模块分工和本次整理内容见 [SOURCES.md](SOURCES.md)。
-
-## 完整导航需要提交哪些包
 
 | 包 | 在导航流程中的作用 | 主要入口 |
 | --- | --- | --- |
@@ -52,8 +48,6 @@ flowchart TD
 - `odom → base_footprint`：差速控制器提供的里程计变换。
 - `base_footprint → base_link → sensor links`：机器人模型和 `robot_state_publisher` 提供的变换。
 - 控制器输出经 Nav2 速度平滑器发布到 `/cmd_vel`，再映射到差速控制器的 `cmd_vel_unstamped` 输入。
-
-当前流程加载已有地图，不包含 SLAM 建图步骤。
 
 ## 自定义全局规划的思想
 
