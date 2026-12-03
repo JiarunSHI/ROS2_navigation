@@ -1,0 +1,23 @@
+# Colcon outputs, generated locally inside this independent workspace.
+/build/
+/install/
+/log/
+
+# Python / editor caches.
+__pycache__/
+*.py[cod]
+/.venv/
+.pytest_cache/
+.idea/
+.vscode/
+*~
+
+# Runtime recordings and generated images.
+/recordings/
+/snapshots/
+*.db3
+*.mcap
+
+# Desktop metadata.
+.DS_Store
+Thumbs.db
